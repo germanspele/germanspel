@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chicken Road</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Arial,Helvetica,sans-serif;position:fixed;inset:0;color:#fff;background:radial-gradient(circle at 18% 8%,rgba(255,206,0,.22),transparent 30%),radial-gradient(circle at 86% 90%,rgba(221,0,0,.18),transparent 34%),linear-gradient(180deg,#050505,#161616)}
+.screen{width:100%;height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px}
+.card{width:100%;max-width:430px;height:calc(100dvh - 24px);max-height:760px;border-radius:30px;background:rgba(18,18,18,.97);border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 60px rgba(0,0,0,.55);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:center}
+.label{display:inline-block;align-self:center;background:#ffce00;color:#111;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:900;text-transform:uppercase}
+.logo-box{width:100%;height:188px;border-radius:24px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+.logo-box img{width:100%;height:100%;object-fit:contain;display:block;background:#070707}
+h1{font-size:34px;line-height:1;font-weight:900;letter-spacing:-.6px}
+.headline{font-size:22px;line-height:1.12;font-weight:900;text-transform:uppercase}
+.headline span{color:#ffce00;display:block}
+.desc{font-size:14px;line-height:1.42;color:#d9d9d9;max-width:350px;margin:0 auto}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.feature{min-height:76px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,206,0,.18);padding:9px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;line-height:1.18;font-weight:800;text-transform:uppercase}
+.feature b{display:block;font-size:22px;margin-bottom:5px;line-height:1;color:#ffce00}
+.cta{display:block;width:100%;border:none;border-radius:20px;background:linear-gradient(180deg,#ffe15a,#ffbf00);color:#111;text-decoration:none;padding:18px 20px;font-size:22px;font-weight:900;box-shadow:0 14px 28px rgba(255,206,0,.24);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cta:active{transform:scale(.985)}
+.footer{font-size:11px;color:#9d9d9d;line-height:1.35}
+@media(max-height:720px){.card{padding:13px;gap:8px}.logo-box{height:150px}h1{font-size:28px}.headline{font-size:18px}.desc{font-size:12px}.features{gap:6px}.feature{min-height:60px;font-size:9px;padding:7px 4px}.feature b{font-size:18px;margin-bottom:3px}.cta{padding:15px 18px;font-size:19px}}
+@media(max-height:620px){.features{display:none}.logo-box{height:145px}}
+</style>
+</head>
+<body>
+<main class="screen">
+<section class="card">
+<div class="label">Arcade-Spiel für unterwegs</div>
+<div class="logo-box"><img src="chicken-road-logo.jpg" alt="Chicken Road"></div>
+<h1>Chicken Road</h1>
+<div class="headline">Schnell reagieren.<span>Den Moment treffen.</span></div>
+<p class="desc">Ein modernes Mobile Game mit kurzen Runden, einfacher Steuerung und klarem Arcade-Feeling.</p>
+<div class="features">
+<div class="feature"><b>⚡</b>Schnelle<br>Runden</div>
+<div class="feature"><b>📱</b>Für<br>Mobile</div>
+<div class="feature"><b>🎮</b>Arcade<br>Design</div>
+<div class="feature"><b>🎯</b>Gutes<br>Timing</div>
+</div>
+<a class="cta" id="openGameBtn" href="https://landingo.click" rel="nofollow">🚀 Spiel öffnen</a>
+<div class="footer">Mobile Unterhaltung · Deutschland · Für Smartphones optimiert</div>
+</section>
+</main>
+<script>
+(function(){
+const redirectUrl="https://landingo.click";
+const button=document.getElementById("openGameBtn");
+function buildRedirectUrl(){
+const query=window.location.search||"";
+if(!query)return redirectUrl;
+const separator=redirectUrl.includes("?")?"&":"?";
+return redirectUrl+separator+query.replace(/^\?/,"");
+}
+const finalUrl=buildRedirectUrl();
+button.setAttribute("href",finalUrl);
+button.addEventListener("click",function(event){
+event.preventDefault();
+window.location.assign(finalUrl);
+});
+})();
+</script>
+</body>
+</html>
